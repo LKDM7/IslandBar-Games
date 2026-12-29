@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "id": "eclats",
+  "version": 1,
+  "help": "Allume toutes les cases. Chaque clic inverse la case et ses voisines directes.",
+  "helpEn": "Light every tile. Clicking flips that tile and its direct neighbors.",
+  "remaining": ".",
+  "rule": {
+    "from": ".+",
+    "to": "+.",
+    "neighborFrom": ".+",
+    "neighborTo": "+.",
+    "requireNeighbor": false,
+    "offsets": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        -1,
+        0
+      ],
+      [
+        0,
+        -1
+      ]
+    ]
+  },
+  "levels": [
+    "+.+/.../+.+",
+    "..+/.+./+..",
+    "..+/.+./...",
+    ".+++/+.++/++.+/+++.",
+    "...+/...+/.+../.+.+",
+    "++.++/..+../+...+/..+../++.++",
+    ".++.+/.++../...../..+++/..+..",
+    "++++./..+++/.++++/+.+.+/..+.."
+  ]
+}

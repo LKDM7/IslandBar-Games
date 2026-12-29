@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "id": "traversee",
+  "version": 1,
+  "help": "Depuis le losange, passe par chaque case une seule fois. Avance sans diagonale.",
+  "helpEn": "From the diamond, visit every tile exactly once. Move horizontally or vertically.",
+  "remaining": ".",
+  "rule": {
+    "from": ".",
+    "to": "@",
+    "neighborFrom": "@",
+    "neighborTo": "+",
+    "requireNeighbor": true,
+    "offsets": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        -1,
+        0
+      ],
+      [
+        0,
+        -1
+      ]
+    ]
+  },
+  "levels": [
+    "@../.../...",
+    "..#/.@./...",
+    "@.../..#./..#./....",
+    "...#/.#@#/..../....",
+    "..../..../.#../@..#",
+    "@..../#..#./...#./...#./.....",
+    "...../...@./.#.../...##/..###",
+    "...../...../..@../...../....."
+  ]
+}

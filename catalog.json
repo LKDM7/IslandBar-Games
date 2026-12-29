@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "games": [
+    {
+      "id": "eclats",
+      "version": 1,
+      "name": "Éclats",
+      "nameEn": "Glimmer",
+      "summary": "Allume toute la grille.",
+      "summaryEn": "Light up the whole grid.",
+      "bytes": 795,
+      "sha256": "48333e4b6587fc0b1e3abc3645916ca38eb226196c00d47ec98fb42dbec1d7d5",
+      "coverSha256": "0cd9e3f59ddc3b96af6465f17809298bb216b84d27c639845ca8c3fa1b0dc872"
+    },
+    {
+      "id": "traversee",
+      "version": 1,
+      "name": "Traversée",
+      "nameEn": "Crossing",
+      "summary": "Passe une fois par case.",
+      "summaryEn": "Find a path without retracing it.",
+      "bytes": 815,
+      "sha256": "6349dfff338b7d366f6e94985b4ff9956c4f7c11ee443532299b4bc5ff4dbfa3",
+      "coverSha256": "1736741b046ad10644ab2f6bfbba2e9e43f4c6f78d1548ef2f0b82e919aff0e2"
+    }
+  ]
+}
