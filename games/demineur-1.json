@@ -1,0 +1,13 @@
+{
+  "format": 2,
+  "id": "demineur",
+  "version": 1,
+  "help": "Clic pour ouvrir, clic droit pour marquer. Espace active les drapeaux. Clique sur un chiffre entouré du bon nombre de drapeaux.",
+  "helpEn": "Click to open. Right-click to flag, or use Space for flag mode. Click a number surrounded by the right number of flags.",
+  "options": {
+    "kind": "mines",
+    "width": 14,
+    "height": 9,
+    "mines": 18
+  }
+}

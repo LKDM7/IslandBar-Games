@@ -1,0 +1,30 @@
+{
+  "format": 2,
+  "id": "labyrinthe",
+  "version": 1,
+  "help": "Flèches ou glisser pour choisir la direction. Ramasse les pastilles. Les deux cristaux te protègent pendant 18 pas.",
+  "helpEn": "Use arrows or swipe to steer. Collect all dots. Each blue crystal protects you for 18 steps.",
+  "options": {
+    "kind": "maze",
+    "lives": 3,
+    "shield": 18,
+    "interval": 182,
+    "minimum": 90,
+    "acceleration": 12,
+    "map": [
+      "###################",
+      "#X...............X#",
+      "#.###.###.###.###.#",
+      "#.#.....#.#.....#.#",
+      "#.#.###..X..###.#.#",
+      "#.....#.###.#.....#",
+      "#.###.#.###.#.###.#",
+      "#.....#.###.#.....#",
+      "#.#.###.....###.#.#",
+      "#.#.....#.#.....#.#",
+      "#.###.###.###.###.#",
+      "#*.......@.......*#",
+      "###################"
+    ]
+  }
+}

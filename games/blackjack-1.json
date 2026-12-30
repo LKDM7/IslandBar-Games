@@ -1,0 +1,13 @@
+{
+  "format": 2,
+  "id": "blackjack",
+  "version": 1,
+  "help": "Espace pour distribuer ou tirer, Entrée pour rester, D pour doubler. Le croupier reste à 17. Blackjack payé 3 pour 2. Jetons fictifs.",
+  "helpEn": "Space deals or hits, Enter stands, D doubles. The dealer stands on 17. Blackjack pays 3 to 2. Play chips only.",
+  "options": {
+    "kind": "blackjack",
+    "bank": 100,
+    "bet": 10,
+    "stand": 17
+  }
+}

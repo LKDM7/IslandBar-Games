@@ -1,0 +1,26 @@
+{
+  "format": 2,
+  "id": "blocs",
+  "version": 1,
+  "help": "← → déplacer, ↑ ou clic tourner, ↓ descendre. Entrée ou glisser vers le bas pour poser. C pour échanger la réserve.",
+  "helpEn": "← → move, ↑ or click rotate, ↓ descend. Enter or swipe down to drop. C swaps the held piece.",
+  "options": {
+    "kind": "blocks",
+    "width": 10,
+    "height": 18,
+    "interval": 520,
+    "minimum": 110,
+    "acceleration": 12,
+    "pieces": [
+      "+@+",
+      "@+/+.",
+      "+@++",
+      "@+/++",
+      "+@+/.+.",
+      "+@+/..+",
+      "+@+/+..",
+      ".@+/++.",
+      "+@./.++"
+    ]
+  }
+}

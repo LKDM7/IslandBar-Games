@@ -1,0 +1,16 @@
+{
+  "format": 2,
+  "id": "serpent",
+  "version": 1,
+  "help": "Flèches ou glisser pour tourner. Mange les fruits et évite les bords. Espace pour jouer ou mettre en pause.",
+  "helpEn": "Use arrows or swipe to steer. Eat fruit and avoid the edges. Press Space to start or pause.",
+  "options": {
+    "kind": "snake",
+    "width": 20,
+    "height": 14,
+    "length": 3,
+    "interval": 140,
+    "minimum": 70,
+    "acceleration": 3
+  }
+}

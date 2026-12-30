@@ -1,4 +1,5 @@
 // No packages or network access required. Run from any directory with Node.js.
+import { checkArcade } from './arcade.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -37,10 +38,14 @@ for (const item of catalog.games) {
   item.coverSha256 = digest(cover);
 
   const pack = JSON.parse(bytes.toString('utf8'));
-  assert.equal(pack.format, 1);
   assert.equal(pack.id, id);
   assert.equal(pack.version, version);
   assert.ok(validLabel(pack.help, 145) && validLabel(pack.helpEn, 145), key);
+  if (pack.format === 2) {
+    levels += checkArcade(pack);
+    continue;
+  }
+  assert.equal(pack.format, 1);
   assert.match(pack.remaining, /^[.+@]$/);
   assert.ok(Array.isArray(pack.levels) && pack.levels.length > 0 && pack.levels.length <= 64, key);
   assert.equal(solutions[key]?.length, pack.levels.length, 'Missing solutions for ' + key);

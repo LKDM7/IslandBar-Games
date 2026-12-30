@@ -22,6 +22,94 @@
       "bytes": 815,
       "sha256": "6349dfff338b7d366f6e94985b4ff9956c4f7c11ee443532299b4bc5ff4dbfa3",
       "coverSha256": "1736741b046ad10644ab2f6bfbba2e9e43f4c6f78d1548ef2f0b82e919aff0e2"
+    },
+    {
+      "id": "serpent",
+      "version": 1,
+      "name": "Serpent",
+      "nameEn": "Snake",
+      "summary": "Mange les fruits sans te mordre.",
+      "summaryEn": "Collect fruit without biting your tail.",
+      "bytes": 438,
+      "sha256": "803586e89d69f0d38b6f4f5c6694e66724b93a57d267ca7810852510c843da48",
+      "coverSha256": "ea89a9808aa0e12c4abdad3053707444c10fdfa661983af2c81b50d582dc34c3"
+    },
+    {
+      "id": "blocs",
+      "version": 1,
+      "name": "Blocs",
+      "nameEn": "Blocks",
+      "summary": "Complète des lignes.",
+      "summaryEn": "Fill rows to clear them.",
+      "bytes": 613,
+      "sha256": "728fc11a5c25c498474bb1efce92b270a7b56dd6b9b896bea63fac61a899f729",
+      "coverSha256": "f5f221aa7010c54d3f966522888059e7dc0cd2600fbbd0e7fb566a118539890f"
+    },
+    {
+      "id": "labyrinthe",
+      "version": 1,
+      "name": "Labyrinthe",
+      "nameEn": "Maze",
+      "summary": "Ramasse les pastilles et évite les gardiens.",
+      "summaryEn": "Collect dots and dodge the guards.",
+      "bytes": 828,
+      "sha256": "ed4be776d4b03db49198cd8f95d042fea0ce1e230059960264a1f2e790093f22",
+      "coverSha256": "907e0ffe79b506ecb62581daf249204e05c63830323c6882599c81073d424e26"
+    },
+    {
+      "id": "demineur",
+      "version": 1,
+      "name": "Démineur",
+      "nameEn": "Mines",
+      "summary": "Repère les mines à partir des chiffres.",
+      "summaryEn": "Find the mines with number clues.",
+      "bytes": 422,
+      "sha256": "a454c794faf96891ee49e22bce1d650f90adb6b3286edbb1f5b057df185f8628",
+      "coverSha256": "210a40e14223fc206b4bb2940cf2ff769b7d5bdcaa3b702dba248209c7786f52"
+    },
+    {
+      "id": "fusion",
+      "version": 1,
+      "name": "Fusion",
+      "nameEn": "Merge",
+      "summary": "Réunis les tuiles de même valeur.",
+      "summaryEn": "Combine matching tiles.",
+      "bytes": 353,
+      "sha256": "d68cffab55e1f0600e65a4121ae0733bde2de3ac664bc1fa769016ea1d5c3e4a",
+      "coverSha256": "7fc52c8610ee068729748607def18f0ece4d5af5de89f4243222c9877094f8f6"
+    },
+    {
+      "id": "blackjack",
+      "version": 1,
+      "name": "Blackjack",
+      "nameEn": "Blackjack",
+      "summary": "Bats le croupier sans dépasser 21.",
+      "summaryEn": "Beat the dealer without going over 21.",
+      "bytes": 424,
+      "sha256": "bb402494c5c26735de8da0e2c4d3548591070073aa9f7462c0033fd13e9d3dfe",
+      "coverSha256": "a34ed4d444a48cd5731c28476215f9cd662508098e3a721fbf57a272809a5236"
+    },
+    {
+      "id": "roulette",
+      "version": 1,
+      "name": "Roulette",
+      "nameEn": "Roulette",
+      "summary": "Choisis une mise et lance la bille. Jetons fictifs.",
+      "summaryEn": "Choose a bet and spin. Play chips only.",
+      "bytes": 1024,
+      "sha256": "b696e92a5782c2b8dbe7c55017695fb907f08f807126d85524252721e4f0f454",
+      "coverSha256": "a56ef92ff03994ea967544b6073a7587ba55b2e65f2866708922e39917f35884"
+    },
+    {
+      "id": "sudoku",
+      "version": 1,
+      "name": "Sudoku",
+      "nameEn": "Sudoku",
+      "summary": "15 grilles à solution unique.",
+      "summaryEn": "15 puzzles with unique solutions.",
+      "bytes": 3060,
+      "sha256": "7f4c681fceb2945199bafa358202a149a01700db0c4bae4c79bb1394b172180a",
+      "coverSha256": "feae2b7fa2a4c0c17ccd75928c1df633e543dce0b3bcd7aaa8611f1b4fdfe6e5"
     }
   ]
 }

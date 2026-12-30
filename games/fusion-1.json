@@ -1,0 +1,13 @@
+{
+  "format": 2,
+  "id": "fusion",
+  "version": 1,
+  "help": "Flèches ou glisser pour réunir les tuiles identiques. Retour arrière annule le dernier coup.",
+  "helpEn": "Use arrows or swipe to merge equal tiles. Press Backspace to undo the last move.",
+  "options": {
+    "kind": "merge",
+    "width": 4,
+    "initial": 2,
+    "rareChance": 10
+  }
+}
