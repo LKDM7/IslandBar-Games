@@ -1,0 +1,58 @@
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f8faf8;background:#141e25;font:14px "Segoe UI",sans-serif;text-align:center;padding:8px;overflow:hidden}
+button{color:#eef3f6;background:#2c3b47;border:none;border-radius:20px;cursor:pointer;padding:7px 12px;font-weight:600}
+button:disabled{opacity:.52;cursor:default}button:focus-visible{outline:2px solid #fff;outline-offset:1px}
+button[aria-pressed=true],#launch{background:#96e7cd;color:#102624}
+#launch{width:100%;font-size:15px;min-height:39px}
+#row,#chips,.options{display:flex;align-items:center;gap:6px;justify-content:space-between}
+#row{margin:6px 0 11px;text-align:left}#balance{font-size:23px;font-weight:700;color:#ffda8b;line-height:1.15}
+#chips button{padding:0;width:35px;height:35px;border:3px dashed #192734;color:#0d1920;font-size:13px}
+#chips [aria-pressed=true]{outline:2px solid white;outline-offset:1px}
+#result{height:31px;display:grid;place-items:center;font-weight:600}
+#help{color:#c3ced7;font-size:12px;padding:8px 0;line-height:1.35}
+.options{margin-top:5px}.options span{width:60px;text-align:left}.options button{flex:1}
+</style>
+<div id="result" role="status"></div>
+<div id="row"><div><span id="label"></span><div id="balance"></div></div><div id="chips"></div></div>
+<button id="launch"></button><div id="help"></div>
+<script>
+const $=id=>document.getElementById(id);
+const tr=(fr,en)=>document.documentElement.lang==='fr'?fr:en;
+const fmt=n=>n.toLocaleString(document.documentElement.lang,{maximumFractionDigits:1});
+let bank=1000,bet=1;
+const values=[1,5,10,25],colors=['#ffd784','#ff887f','#7fc4ff','#64e0af'];
+$('label').textContent=tr('Solde en jetons','Chip balance');
+for(const [i,n] of values.entries()){
+  const b=document.createElement('button');
+  b.textContent=n;
+  b.style.background=colors[i];
+  b.onclick=()=>{bet=n;refresh()};
+  $('chips').append(b);
+}
+function display(locked,cost,label,canPlay,count=1){
+  $('balance').textContent=fmt(bank/10);
+  for(const b of $('chips').children){
+    b.disabled=locked||Number(b.textContent)*count*10>bank;
+    b.setAttribute('aria-pressed',String(Number(b.textContent)===bet));
+  }
+  $('launch').textContent=label+(cost?'   ·   '+cost+' '+tr(cost===1?'jeton':'jetons',cost===1?'chip':'chips'):'');
+  $('launch').disabled=!canPlay;
+}
+function result(gain){
+  $('result').textContent=(gain>0?'+':'')+fmt(gain/10)+' '+tr(Math.abs(gain)===10?'jeton':'jetons',Math.abs(gain)===10?'chip':'chips');
+  if(bank<10){bank=1000;$('result').textContent+=tr(' · Solde rétabli',' · Balance restored')}
+  if(bank<bet*10)bet=1;
+}
+function controls(play,repeat){
+  $('launch').onclick=play;
+  window.addEventListener('keydown',e=>{
+    if(e.code==='Space' && !e.altKey && !e.ctrlKey){
+      e.preventDefault();
+      if(repeat||!e.repeat)play();
+    }
+  });
+  document.body.tabIndex=-1;
+  document.body.focus();
+  refresh();
+}
+</script>

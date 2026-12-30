@@ -1,0 +1,69 @@
+<style>
+#cabinet{background:#772534;border-radius:15px;border:3px solid #ffce75;padding:7px}
+#jack{color:#ffdc95;font-size:19px;font-weight:bold;padding:4px 0 11px}
+#reels{display:flex;gap:4px;background:#1a1424;padding:4px;border-radius:9px}
+.reel{flex:1;background:linear-gradient(#dcc6a3,#fff7df 17%,#fffdfa 50%,#fff7df 83%,#dcc6a3);border-radius:6px;overflow:hidden;height:168px}
+.face{height:56px;display:grid;place-items:center}
+.face svg{width:47px;height:47px}
+.win{background:#ffe895;box-shadow:inset 0 0 0 2px #e2961a;border-radius:6px}
+#odds{font-size:12px;padding:7px 0;color:#e2e5e8}
+</style>
+<div id="cabinet"><div id="jack">Jackpot ×100</div><div id="reels"></div></div>
+<div id="odds">3 ×4　 ·　 4 ×8　 ·　 5 ×30　 ·　 77777 ×100</div>
+<!--common-->
+<script>
+const art=[
+ '<path fill="#dc3847" stroke="#94243b" stroke-width="2" d="M7 8H43V18Q29 32 27 44H14Q18 28 31 18H15V23H7Z"/>',
+ '<path fill="none" stroke="#128453" stroke-width="4" d="M14 30Q15 16 28 8L35 33"/><path fill="#118455" d="M28 8Q18 0 9 10Q19 17 28 8"/><g fill="#dc3042"><circle cx="14" cy="31" r="10"/><circle cx="35" cy="34" r="10"/></g><g fill="#ffe1e5"><circle cx="11" cy="27" r="2"/><circle cx="32" cy="30" r="2"/></g>',
+ '<ellipse cx="24" cy="28" rx="21" ry="13" transform="rotate(-32 24 28)" fill="#ffca31" stroke="#c98724" stroke-width="2"/><path fill="#178559" d="M35 14Q14 15 14 4Q31 3 35 14"/>',
+ '<path fill="#268bd7" stroke="#1468ad" stroke-width="2" d="M3 19L13 7H37L47 19L25 44Z"/><path fill="#8feaff" d="M4 19L14 8H36L46 19Z"/><path fill="#39bffa" stroke="white" d="M15 19L25 8L35 19L25 42Z"/>',
+ '<g fill="#be791e"><circle cx="25" cy="40" r="5"/><circle cx="25" cy="9" r="5"/></g><path fill="#ffc638" stroke="#ba771c" stroke-width="2" d="M7 37Q12 33 12 23C12 4 38 4 38 23Q38 33 43 37Z"/>',
+ '<g fill="#27ae70" stroke="#117e50" stroke-width="3"><circle cx="15" cy="15" r="10"/><circle cx="35" cy="15" r="10"/><circle cx="15" cy="35" r="10"/><circle cx="35" cy="35" r="10"/></g><circle cx="25" cy="25" r="4" fill="gold"/>'
+];
+let grid=[2,3,5,1,4,1,0,4,0,1,5,4,1,2,3],busy=false,free=0;
+const lines=[[0,1,2,3,4],[5,6,7,8,9],[10,11,12,13,14],[0,6,12,8,4],[10,6,2,8,14]];
+const random=()=>Math.floor(Math.random()*6);
+const symbol=i=>'<div class="face"><svg viewBox="0 0 50 50">'+art[i]+'</svg></div>';
+const reel=col=>[0,5,10].map(i=>symbol(grid[col+i])).join('');
+const strips=Array.from({length:5},(_,i)=>{
+ const box=document.createElement('div');box.className='reel';
+ const strip=document.createElement('div');strip.innerHTML=reel(i);
+ box.append(strip);$('reels').append(box);return strip;
+});
+$('help').textContent=tr('Depuis la gauche, aligne au moins 3 symboles en ligne, en V ou en V inversé.','Match 3 or more symbols from the left in a row, V or inverted V.');
+$('result').textContent=tr('5 diamants donnent 2 tours gratuits.','5 diamonds award 2 free spins.');
+function refresh(){
+ display(busy||free>0,free||busy?0:bet,busy?tr('En jeu…','Spinning…'):free?tr('Tour gratuit','Free spin')+' · '+free:tr('Tourner','Spin'),!busy);
+}
+async function play(){
+ if(busy||(!free&&bank<bet*10))return;
+ const cost=free?0:bet*10;if(free)free--;
+ busy=true;bank-=cost;refresh();
+ $('jack').textContent='Jackpot ×100';$('result').textContent=tr('Bonne chance !','Good luck!');
+ grid=Array.from({length:15},random);
+ await Promise.all(strips.map(async (strip,i)=>{
+   const end=reel(i);
+   if(!window.reduceMotion){
+     strip.innerHTML=end+Array.from({length:9+i*3},()=>symbol(random())).join('')+strip.innerHTML;
+     await strip.animate([{transform:'translateY(-'+(12+i*3)*56+'px)'},{transform:'translateY(0)'}],{duration:940+240*i,easing:'cubic-bezier(.15,.55,.3,1)'}).finished;
+   }
+   strip.innerHTML=end;
+ }));
+ let pay=0;
+ for(const line of lines){
+   let n=1;
+   while(n<5&&grid[line[n]]===grid[line[0]])n++;
+   if(n<3)continue;
+   const jackpot=n===5&&grid[line[0]]===0;
+   if(jackpot)$('jack').textContent='Jackpot !';
+   pay+=bet*10*(jackpot?100:n===5?30:n===4?8:4);
+   for(const k of line.slice(0,n))strips[k%5].children[Math.floor(k/5)].classList.add('win');
+ }
+ if(grid.filter(x=>x===3).length>=5)free+=2;
+ bank+=pay;busy=false;
+ if(free)$('result').textContent=tr('Tours gratuits : ','Free spins: ')+free;
+ else result(pay-cost);
+ refresh();
+}
+controls(play,false);
+</script>

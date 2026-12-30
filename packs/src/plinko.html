@@ -1,0 +1,92 @@
+<canvas width="720" height="468" style="width:100%;height:234px;display:block"></canvas>
+<div class="options" id="risk"></div><div class="options" id="count"></div>
+<!--common-->
+<script>
+const ctx=document.querySelector('canvas').getContext('2d');
+ctx.scale(2,2);
+const factors=[[90,30,15,12,10,6],[250,60,20,10,7,4],[1000,100,20,6,3,2]];
+let count=1,risk=1,gain=0;
+const balls=[],recent=[];
+const factor=i=>factors[risk][Math.min(i,10-i)];
+function group(id,label,items,set){
+  const row=$(id);
+  const title=document.createElement('span');
+  title.textContent=label;row.append(title);
+  items.forEach((v,i)=>{
+    const b=document.createElement('button');
+    b.textContent=v;b.onclick=()=>{set(i);refresh();paint(performance.now())};
+    row.append(b);
+  });
+}
+group('risk',tr('Risque','Risk'),[tr('Faible','Low'),tr('Moyen','Medium'),tr('Élevé','High')],i=>{risk=i;recent.length=0});
+group('count',tr('Billes','Balls'),[1,3,5],i=>count=2*i+1);
+$('help').textContent=tr('Appuie sur Espace ou maintiens la touche pour enchaîner les lancers.','Tap or hold Space to keep dropping balls.');
+function refresh(){
+  display(balls.length>0,bet*count,tr('Lancer','Drop'),bet*count*10<=bank,count);
+  for(const id of ['risk','count']) $(id).querySelectorAll('button').forEach((b,i)=>{
+    b.disabled=balls.length>0 || (id==='count' && (2*i+1)*bet*10>bank);
+    b.setAttribute('aria-pressed',String(id==='risk'?risk===i:count===i*2+1));
+  });
+}
+function dot(x,y,r,color){
+  ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
+}
+function marble(x,y){
+  dot(x,y,6,'#ffb74c');dot(x-1,y-1,4.7,'#ffdb90');dot(x-2,y-2,2,'#fff9dd');
+}
+function paint(now){
+  ctx.fillStyle='#0c1922';ctx.fillRect(0,0,360,234);
+  for(let y=0;y<10;y++)for(let x=0;x<=y;x++)dot(180+(x-y/2)*32,38+y*17,3,'#bcdcef');
+  for(let i=0;i<11;i++){
+    const x=5+i*32;
+    ctx.fillStyle=['#ff8068','#ffaa6c','#ffd37c','#7fe1c0','#67c4cf','#75a6d3'][Math.min(i,10-i)];
+    ctx.beginPath();ctx.roundRect(x,206,30,25,5);ctx.fill();
+    ctx.fillStyle='#0c1922';ctx.font='bold 11px Segoe UI';ctx.textAlign='center';
+    ctx.fillText('×'+fmt(factor(i)/10),x+15,222);
+    if(recent.includes(i))marble(x+15,197);
+  }
+  if(!balls.length && !recent.length)marble(180,12);
+  for(const ball of balls){
+    const t=(now-ball.start)/165;
+    if(t<0 || t>=11)continue;
+    if(t<1){marble(180,10+19*t*t);continue}
+    const i=Math.floor(t)-1,f=t-i-1;
+    const x=180+(ball.path[i]-i/2)*32;
+    dot(x,38+i*17,3.8,'#ffdc8d');
+    marble(x+32*(ball.path[i+1]-ball.path[i]-.5)*f,29+17*(i+f)-38*f*(1-f));
+  }
+}
+function frame(now){
+  const before=balls.length;
+  for(let i=balls.length-1;i>=0;i--){
+    const b=balls[i];
+    if(!window.reduceMotion && now-b.start<1815)continue;
+    const pocket=b.path[10],pay=factor(pocket)*bet;
+    gain+=pay;bank+=pay;balls.splice(i,1);
+    recent.push(pocket);if(recent.length>5)recent.shift();
+  }
+  if(!balls.length){
+    result(gain);
+    if(bank<bet*count*10){bet=1;if(bank<count*10)count=1}
+  }else{
+    $('result').textContent=balls.length+tr(' en jeu',' in play');
+    requestAnimationFrame(frame);
+  }
+  if(before!==balls.length)refresh();
+  paint(now);
+}
+function play(){
+  const cost=bet*count*10;
+  if(bank<cost)return;
+  const first=!balls.length;
+  if(first){gain=0;recent.length=0}
+  gain-=cost;bank-=cost;
+  for(let i=0;i<count;i++){
+    const path=[0];
+    for(let n=0;n<10;n++)path.push(path[n]+Math.floor(Math.random()*2));
+    balls.push({path,start:performance.now()+i*165});
+  }
+  refresh();if(first)requestAnimationFrame(frame);
+}
+controls(play,true);paint(0);
+</script>

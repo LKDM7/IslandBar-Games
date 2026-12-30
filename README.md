@@ -1,6 +1,23 @@
 # IslandBar Games
 
-Mini-jeux à télécharger depuis l’onglet **Jeux** d’[IslandBar Lite](https://github.com/LKDM7/IslandBar-Lite). Ce dépôt contient les vignettes, les règles et les niveaux. Le moteur de jeu fait partie de Lite.
+## Jeux autonomes pour IslandBar Full et Lite
+
+Si le bouton **Jeux à télécharger** apparaît dans l’onglet Jeux, ouvre-le pour installer **Plinko** ou **Machine à sous**. Les mises à jour sont proposées dans cette même liste. Une version antérieure d’IslandBar doit d’abord recevoir le lecteur de jeux autonomes. Le catalogue classique reste disponible sur les anciennes versions de Lite.
+
+Les jeux du [catalogue autonome](packs/catalog.json) embarquent leur interface et leurs règles. Chaque partie utilise des jetons fictifs et se termine en quittant le lecteur. Microsoft Edge WebView2 est requis. Les fichiers installés restent disponibles hors ligne.
+
+### Publier un jeu autonome
+
+1. Crée `packs/src/mon-jeu.html` avec son CSS et son JavaScript intégrés. Prévois environ 370 × 475 pixels, le clavier et la souris. Le lecteur fournit la langue dans `document.documentElement.lang` et le réglage de mouvement dans `window.reduceMotion`. Le marqueur optionnel `<!--common-->` insère l’interface de mise des deux jeux de casino.
+2. Ajoute la fiche dans `packs/src/games.json` avec un identifiant unique et une version entière. Pour mettre un jeu à jour, conserve son identifiant et augmente sa version. Si tu modifies le fichier commun, augmente la version de tous les jeux concernés.
+3. Lance `node tools/packs.mjs --write`, puis `node tools/packs.mjs`. Conserve les anciens fichiers versionnés. Teste les jeux dans les deux éditions avant de publier le dossier `packs` sur la branche principale.
+4. Dans IslandBar, choisis **Actualiser**, puis **Télécharger** ou **Mettre à jour**.
+
+Le format 3 accepte un document autonome de moins de 96 000 caractères, dans une enveloppe JSON de moins de 128 Kio. Les jeux s’exécutent dans un cadre isolé sans interface avec les fonctions natives de la barre. Utilise des ressources intégrées et ne demande aucune permission. Une nouvelle capacité native, un changement de format ou une correction du lecteur lui-même demande une mise à jour d’IslandBar.
+
+## Jeux classiques pour Lite
+
+Ce catalogue contient les vignettes, les règles et les niveaux des moteurs intégrés à [IslandBar Lite](https://github.com/LKDM7/IslandBar-Lite).
 
 L’onglet **Jeux** est disponible à partir d’[IslandBar Lite 1.12.0](https://github.com/LKDM7/IslandBar-Lite/releases/tag/v1.12.0). Tu peux choisir tes jeux et les retrouver hors ligne dans **Mes jeux**.
 

@@ -14,3 +14,5 @@ jobs:
           node-version: 22
       - name: Vérifier les jeux, les vignettes et les solutions
         run: node tools/catalog.mjs
+      - name: Vérifier les jeux autonomes et les fichiers distribués
+        run: node tools/packs.mjs

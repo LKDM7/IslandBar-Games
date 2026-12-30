@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "games": [
+    {
+      "id": "slots",
+      "version": 1,
+      "name": "Machine à sous",
+      "nameEn": "Slots",
+      "summary": "Cinq rouleaux, cinq lignes et deux tours gratuits dès cinq diamants.",
+      "summaryEn": "Five reels, five lines and two free spins for five diamonds.",
+      "bytes": 7511,
+      "sha256": "510018cb3b1680e995f327ca6f725c70612ac51684e5bef69d04bae369b18a31"
+    },
+    {
+      "id": "plinko",
+      "version": 1,
+      "name": "Plinko",
+      "nameEn": "Plinko",
+      "summary": "Enchaîne les lancers de 1, 3 ou 5 billes avec trois niveaux de risque.",
+      "summaryEn": "Drop 1, 3 or 5 balls in rapid succession at three risk levels.",
+      "bytes": 6678,
+      "sha256": "61593a571840e46929610b44258655b776ac9f02a15c8661d725797c430f5a35"
+    }
+  ]
+}
