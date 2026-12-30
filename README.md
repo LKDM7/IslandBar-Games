@@ -2,7 +2,7 @@
 
 Mini-jeux à télécharger depuis l’onglet **Jeux** d’[IslandBar Lite](https://github.com/LKDM7/IslandBar-Lite). Ce dépôt contient les vignettes, les règles et les niveaux. Le moteur de jeu fait partie de Lite.
 
-La prise en charge du catalogue est en cours de test. L’onglet Jeux sera disponible dans une prochaine version de Lite.
+L’onglet **Jeux** est disponible à partir d’[IslandBar Lite 1.12.0](https://github.com/LKDM7/IslandBar-Lite/releases/tag/v1.12.0). Tu peux choisir tes jeux et les retrouver hors ligne dans **Mes jeux**.
 
 | Aperçu du plateau | Jeu | But |
 | --- | --- | --- |
